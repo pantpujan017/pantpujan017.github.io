@@ -62,6 +62,13 @@
       meta: "GIBL AI/ML Hackathon 2026, selected for the onsite final",
       body: "<p>Five AI agents work through a loan application together, checking documents, income, credit score and Nepal Rastra Bank lending rules before reaching a decision. Built for borrowers with no payslips or formal credit history.</p><p>A compliance agent can veto a decision, a loan officer can override it, and every step leaves an audit trail. Cases with a middle-range score or a suspicious history go to a human reviewer. I built the Income Agent and the Score Agent; my teammate built the rest.</p>",
       links: [["View code on GitHub", "https://github.com/sagarnewpane/autonomous-credit-and-lending-orchestrator"]] },
+    { id: "echoform", type: "project", label: "Echoform", sub: "Prototype",
+      title: "Echoform: a screen-reader companion for Windows",
+      meta: "Prototype",
+      body: "<p>A companion for people who use a screen reader on Windows. They can ask what an error message means, where a button is, or what changed between two screen captures, and hear the answer spoken. The screen analysis and the speech recognition run on the user's own PC, using a small Gemma model through llama.cpp and Whisper for voice.</p><p>It reads the app's control names and positions through Windows UI Automation, masks detected password and editable fields before the picture reaches the model, and keeps chats in a local database. The README says plainly that labels and positions inferred from the picture can be wrong, and that some protected or custom interfaces cannot be captured.</p><p>So far I have tried the Windows workflow with synthetic screens and audio, and there is an early Android companion prototype. Testing with blind and low-vision users is the next step, and I have not done it yet.</p>",
+      links: [["View code on GitHub", "https://github.com/pantpujan017/echoform"]] },
+    { id: "accessibility", type: "theme", label: "Accessibility",
+      body: "<p>Making software usable by ear, for people who cannot see the screen.</p>" },
     { id: "workbench", type: "project", label: "Agent Oversight Workbench", sub: "In progress",
       title: "Agent Oversight Workbench",
       meta: "Solo project, in progress",
@@ -80,13 +87,13 @@
     { id: "vision", type: "theme", label: "Computer vision",
       body: "<p>Teaching machines to see: object detection on the self-driving car, and tumour segmentation in brain scans.</p>" },
 
+    { id: "outside", type: "interest", label: "Outside work",
+      body: "<p>Football, workouts, books and long podcasts. I trekked to Annapurna Base Camp in 2025 and to Shey Phoksundo in 2026.</p>" },
     { id: "bsc", type: "education", label: "BSc (Hons) Computer Science", sub: "2022 – 2025",
       title: "BSc (Hons) Computer Science",
       meta: "Herald College Kathmandu, University of Wolverhampton, 2022 – 2025",
       body: "<p>First Class Honours. Final-year project: a self-driving car built on a Raspberry Pi.</p>" },
 
-    { id: "outside", type: "interest", label: "Outside work",
-      body: "<p>Football, workouts, books and long podcasts. I trekked to Annapurna Base Camp in 2025 and to Shey Phoksundo in 2026.</p>" },
     { id: "football", type: "interest", label: "Football", body: "<p>Playing and watching.</p>" },
     { id: "trek", type: "interest", label: "Annapurna Base Camp", sub: "2025",
       body: "<p>Trekked to Annapurna Base Camp in 2025.</p><div class=\"gallery\"><img class=\"wide\" src=\"assets/trek/abc-2.jpg\" width=\"1000\" height=\"563\" alt=\"Five trekkers sitting on a rock below a sunlit snowy ridge\" loading=\"lazy\"><img src=\"assets/trek/abc-1.jpg\" width=\"562\" height=\"1000\" alt=\"A trekker in a woolly hat and puffer jacket at base camp, with a snow-covered peak behind\" loading=\"lazy\"><img src=\"assets/trek/abc-3.jpg\" width=\"562\" height=\"1000\" alt=\"A trekker on a balcony with a forested valley and snow peaks behind\" loading=\"lazy\"><img class=\"tall\" src=\"assets/trek/abc-4.jpg\" width=\"750\" height=\"1000\" alt=\"Three trekkers on a stone path above a green valley\" loading=\"lazy\"></div>" },
@@ -98,13 +105,14 @@
 
   // [from, to, dotted?]  Solid: direct parts of my work. Dotted: themes and looser ties.
   var EDGES = [
-    ["pujan", "trust"], ["pujan", "paper"], ["pujan", "nepslm"], ["pujan", "credit"], ["pujan", "workbench"], ["pujan", "car"],
+    ["pujan", "trust"], ["pujan", "paper"], ["pujan", "nepslm"], ["pujan", "credit"], ["pujan", "workbench"], ["pujan", "echoform"], ["pujan", "car"],
     ["pujan", "bsc"], ["pujan", "outside", true], ["pujan", "kmc"], ["pujan", "scala"], ["pujan", "nrcc"],
     ["trust", "mental"], ["trust", "calibration"], ["trust", "reliance"], ["trust", "interfaces"],
     ["paper", "llms", true], ["paper", "network", true], ["paper", "heritage", true],
     ["nepslm", "llms", true],
     ["credit", "agents", true], ["credit", "llms", true], ["credit", "oversight", true],
     ["workbench", "oversight", true],
+    ["echoform", "accessibility", true], ["echoform", "llms", true], ["echoform", "vision", true],
     ["car", "vision", true], ["car", "bsc", true],
     ["scala", "routes"], ["scala", "tumour"], ["tumour", "vision", true], ["nrcc", "vision", true],
     ["outside", "football", true], ["outside", "trek", true], ["outside", "phoksundo", true], ["outside", "books", true], ["outside", "workouts", true]
@@ -222,7 +230,7 @@
       kidsOf[pid] = adj[pid].filter(function (id) { return depth[id] === undefined; });
       kidsOf[pid].forEach(function (id) { depth[id] = 2; });
     });
-    var weights = ring1.map(function (pid) { return 3 + kidsOf[pid].length; });
+    var weights = ring1.map(function (pid) { return 2 + 1.5 * kidsOf[pid].length; });
     var total = weights.reduce(function (s, w) { return s + w; }, 0) || 1;
     var unit = (Math.PI * 2) / total;
 
@@ -236,7 +244,7 @@
       angle1[id] = a;
       sector[id] = weights[k] * unit;
       // With many neighbours, stagger every other one outward so labels don't collide.
-      var r1 = R1 + (n1 > 9 && k % 2 === 1 ? 28 : 0);
+      var r1 = R1 + (n1 > 9 && k % 2 === 1 ? 40 : 0);
       target[id] = { x: CX + r1 * Math.cos(a), y: CY + r1 * Math.sin(a), o: 1 };
     });
 
